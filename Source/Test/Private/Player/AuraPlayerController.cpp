@@ -3,3 +3,8 @@
 
 #include "Player/AuraPlayerController.h"
 
+void AAuraPlayerController::UpdateRotation(float DeltaTime)
+{
+	Super::UpdateRotation(DeltaTime);
+
+}

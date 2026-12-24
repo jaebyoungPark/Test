@@ -14,4 +14,5 @@ class TEST_API AAuraPlayerController : public APlayerController
 {
 	GENERATED_BODY()
 	
+	virtual void UpdateRotation(float DeltaTime) override;
 };
