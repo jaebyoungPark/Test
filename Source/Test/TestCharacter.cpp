@@ -52,6 +52,9 @@ ATestCharacter::ATestCharacter()
 	FollowCamera = CreateDefaultSubobject<UCameraComponent>(TEXT("FollowCamera"));
 	FollowCamera->SetupAttachment(CameraBoom, UMySpringArmComponent::SocketName); // Attach the camera to the end of the boom and let the boom adjust to match the controller orientation
 	FollowCamera->bUsePawnControlRotation = false; // Camera does not rotate relative to arm
+	
+	AB_LOG(LogTemp, Warning, TEXT("[CameraBoom Class] : %s"),
+	*CameraBoom->GetClass()->GetName());
 
 	// Note: The skeletal mesh and anim blueprint references on the Mesh component (inherited from Character) 
 	// are set in the derived blueprint asset named ThirdPersonCharacter (to avoid direct content references in C++)
@@ -71,6 +74,20 @@ void ATestCharacter::BeginPlay()
 		}
 	}
 }
+
+void ATestCharacter::AddControllerYawInput(float Value)
+{
+	AB_LOG(LogTemp, Warning, TEXT(" : %f"), Value);
+	Super::AddControllerYawInput(Value);
+}
+
+void ATestCharacter::FaceRotation(FRotator NewControlRotation, float DeltaTime)
+{
+	AB_LOG(LogTemp, Warning, TEXT("[NewControlRotation] : %s"), *NewControlRotation.ToString());
+	
+	Super::FaceRotation(NewControlRotation, DeltaTime);
+}
+
 
 //////////////////////////////////////////////////////////////////////////
 // Input
@@ -98,27 +115,27 @@ void ATestCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCompo
 
 void ATestCharacter::Move(const FInputActionValue& Value)
 {
-	// input is a Vector2D
+
 	FVector2D MovementVector = Value.Get<FVector2D>();
 
-	AB_LOG(LogTemp, Warning, TEXT("[MovementVector] : %s"), *MovementVector.ToString());
+	/*AB_LOG(LogTemp, Warning, TEXT("[MovementVector] : %s"), *MovementVector.ToString());*/
 
 	if (Controller != nullptr)
 	{
-		// find out which way is forward
+
 		const FRotator Rotation = Controller->GetControlRotation();
 		const FRotator YawRotation(0, Rotation.Yaw, 0);
 
-		AB_LOG(LogTemp, Warning, TEXT("[Rotation] : %s"), *Rotation.ToString());
-		AB_LOG(LogTemp, Warning, TEXT("[YawRotation] : %s"), *YawRotation.ToString());
+		/*AB_LOG(LogTemp, Warning, TEXT("[Rotation] : %s"), *Rotation.ToString());
+		AB_LOG(LogTemp, Warning, TEXT("[YawRotation] : %s"), *YawRotation.ToString());*/
 
-		// get forward vector
+
 		const FVector ForwardDirection = FRotationMatrix(YawRotation).GetUnitAxis(EAxis::X);
 
-		// get right vector 
+
 		const FVector RightDirection = FRotationMatrix(YawRotation).GetUnitAxis(EAxis::Y);
 
-		// add movement 
+		 
 		AddMovementInput(ForwardDirection, MovementVector.Y);
 		AddMovementInput(RightDirection, MovementVector.X);
 	}
@@ -126,14 +143,15 @@ void ATestCharacter::Move(const FInputActionValue& Value)
 
 void ATestCharacter::Look(const FInputActionValue& Value)
 {
-	// input is a Vector2D
+	AB_LOG_SEPARATOR();
+	
 	FVector2D LookAxisVector = Value.Get<FVector2D>();
 
 	AB_LOG(LogTemp, Warning, TEXT("[LookAxisVector] : %s"), *LookAxisVector.ToString());
 
 	if (Controller != nullptr)
 	{
-		// add yaw and pitch input to controller
+		
 		AddControllerYawInput(LookAxisVector.X);
 		AddControllerPitchInput(LookAxisVector.Y);
 	}

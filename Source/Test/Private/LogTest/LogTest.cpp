@@ -3,4 +3,6 @@
 
 #include "LogTest/LogTest.h"
 
-
+uint64 GABLogSequence = 0;
+uint64 GABLogFrame = 0;
+uint64 GABLogStartFrame = 0;

@@ -7,7 +7,7 @@
 #include "MyPlayerController.generated.h"
 
 /**
- * 
+ *
  */
 UCLASS()
 class TEST_API AMyPlayerController : public APlayerController
@@ -15,5 +15,9 @@ class TEST_API AMyPlayerController : public APlayerController
 	GENERATED_BODY()
 
 
-	
+public:
+	virtual void AddYawInput(float Val) override;
+	virtual void UpdateRotation(float DeltaTime) override;
+
+	virtual void BeginPlay() override;
 };
